@@ -1,7 +1,8 @@
 import React, {useState} from 'react';
-import {View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, ImageBackground } from 'react-native';
+import {View, Text, TextInput,KeyboardAvoidingView, TouchableOpacity, StyleSheet, Alert, ImageBackground, Platform } from 'react-native';
 
 export default function App(){
+   
   //estados da memória
   const [email, setEmail] = useState();
   const [senha, setSenha] = useState();
@@ -14,7 +15,9 @@ export default function App(){
     }
   }
   return(
+    <KeyboardAvoidingView style={styles.safeArea} behavior={Platform.OS === 'ios'?'padding':'height'} KeyboardAvoidingView={Platform.OS === 'ios'?0:20}>
     <ImageBackground source={require('./assets/slide_diagonal_muito_lento.gif')}
+
     resizeMethod='cover' 
     style={styles.fundo}>
 
@@ -23,7 +26,6 @@ export default function App(){
       <Text style={styles.nome}>INICIE A SESSAO COM O NOME DA TUA CONTA</Text>
       <TextInput
       style={styles.input}
-      secureTextEntry={true}
       onChangeText={setSenha}
       />
 
@@ -42,11 +44,16 @@ export default function App(){
       <Text style={styles.forgotpasswd}>Esqueci minha senha</Text>
     </View>
     </ImageBackground>
+    </KeyboardAvoidingView>
   )
-
+  
 }
 
 const styles = StyleSheet.create({
+  safeArea:{
+    flex:1,
+    backgroundColor: '#ffff'
+  },
   container:{
     width: '73%',
     height: '50%',
@@ -63,7 +70,7 @@ const styles = StyleSheet.create({
   forgotpasswd:{
     fontWeight: 'bold',
     paddingTop: 15,
-    color: '#2345',
+    color: 'rgba(246, 247, 249, 0.33)',
     textDecorationLine:'underline',
     textAlign:'center' 
   },  
@@ -81,7 +88,8 @@ const styles = StyleSheet.create({
     borderBlockColor: '#fffbfb',
     marginBottom:20,
     padding:15,
-    borderRadius:3
+    borderRadius:3,
+    color: '#ffff'
   },
   botao:{
     backgroundColor: '#3c00ff',
